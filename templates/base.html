@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Менеджер рецептов</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <header>
+        <h1><a href="{{ url_for('index') }}">🍳 Менеджер рецептов</a></h1>
+        <a class="btn" href="{{ url_for('add_recipe') }}">+ Добавить рецепт</a>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>Учебное Flask-приложение</p>
+    </footer>
+</body>
+
+</html>

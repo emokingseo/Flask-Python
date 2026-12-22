@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>{{ recipe.name }}</h2>
+
+<div class="recipe-card">
+    <p><strong>Категория:</strong> {{ recipe.category }}</p>
+    <p><strong>Время приготовления:</strong> {{ recipe.time }} мин</p>
+    <p><strong>Ингредиенты:</strong> {{ recipe.ingredients }}</p>
+    <p><strong>Описание:</strong> {{ recipe.description or "—" }}</p>
+</div>
+
+<div class="form-actions">
+    <a class="btn" href="{{ url_for('edit_recipe', recipe_id=recipe.id) }}">✏️ Изменить</a>
+    <form method="post" action="{{ url_for('delete_recipe', recipe_id=recipe.id) }}"
+        onsubmit="return confirm('Удалить рецепт?');">
+        <button type="submit" class="btn danger">🗑 Удалить</button>
+    </form>
+    <a class="btn secondary" href="{{ url_for('index') }}">← К списку</a>
+</div>
+{% endblock %}
